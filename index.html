@@ -27,34 +27,37 @@
 <p>Proofer は、利用者がツールバーのボタン(またはショートカット)を押したタブのページだけを読み取ります。</p>
 <ul>
 <li>ページの URL とタイトル</li>
-<li>ページの中のリンク、画像(URL、alt 属性、大きさ)、見出し、メタタグ(OGP など)、本文のテキスト</li>
+<li>ページの中のリンク、画像(URL、alt 属性、大きさ)、見出し、メタタグ(OGP など)、本文のテキスト、alt 属性と title 属性の文字</li>
 <li>利用者が照合のために入力した原稿のテキスト</li>
+<li>利用者が設定に入力した語の一覧(ダミー文字、表記ゆれ、NG ワード)</li>
 </ul>
 <p>氏名、メールアドレス、パスワード、支払いの情報、位置情報を、それとして集めることはしません。確認するページや原稿の中に書かれているものは、本文のテキストの一部として読み取ります。</p>
 <h2>2. 使いみち</h2>
-<p>読み取った情報は、確認の結果(リンク切れ、alt 属性のない画像、見出しレベルの飛び、メタタグの抜けと食い違い、原稿との相違)をサイドパネルに表示するためだけに使います。</p>
+<p>読み取った情報は、確認の結果(リンク切れ、alt 属性のない画像、見出しレベルの飛び、メタタグの抜けと食い違い、ダミー文字の残り、誤字、NG ワード、表記ゆれ、原稿との相違)をサイドパネル、フローティング ウィンドウ、または別ウィンドウに表示するためと、利用者がダウンロードするレポートを作るためだけに使います。</p>
 <h2>3. 保存</h2>
 <ul>
 <li>原稿のテキスト、原稿をページから取り込んだときのそのページの URL と日時、照合の 2 つの設定は、お使いのブラウザの中(chrome.storage.local)に保存します。「消去」を押すか、Proofer を削除するまで残ります。ほかの端末とは同期しません。</li>
-<li>ボタンを押したタブと、そのサイト(オリジン)は、ブラウザを閉じるまで覚えます(chrome.storage.session)。</li>
-<li>読み取ったページの内容と確認の結果は、保存しません。</li>
+<li>設定(語の一覧、レポートに照合の本文を含めるかどうか、選んだ表示、フローティング ウィンドウと別ウィンドウの位置と大きさ)も、お使いのブラウザの中(chrome.storage.local)に保存します。Proofer を削除するまで残ります。ほかの端末とは同期しません。</li>
+<li>ボタンを押したタブと、そのサイト(オリジン)、フローティング ウィンドウを表示しているタブ、開いている別ウィンドウ、そのタブで最後に確認したページの URL と確認事項の件数(読み直したときに、減った件数を表示するために使います)は、ブラウザを閉じるまで覚えます(chrome.storage.session)。</li>
+<li>読み取ったページの内容と、確認の結果の中身(上の件数のほか)は、保存しません。</li>
 </ul>
 <h2>4. 送信</h2>
 <p>Proofer は、扱う情報を提供者にも第三者にも送信しません。提供者は、Proofer のためのサーバーを持っていません。解析、広告、追跡のためのコードは含みません。</p>
 <p>確認のために、Proofer は次の通信をします。</p>
 <ul>
 <li>リンクの確認: ページの中のリンク先の URL に、HTTP の HEAD(断られたときは GET)で問い合わせ、ステータスだけを読みます。Cookie や認証情報は付けません。応答の本文は読みません。ほかのサイトへのリンクは、利用者が「外部リンクを確認」を押して、サイトへのアクセスを許可したときだけ確認します。</li>
-<li>画像の表示: サイドパネルに表示するために、ページの画像と og:image の URL から画像を取得します。</li>
+<li>画像の表示: 確認の結果と一緒に表示するために、ページの画像と og:image の URL から画像を取得します。</li>
 </ul>
 <p>これらの通信の相手(リンク先や画像のサーバー)には、ふつうにページを開いたときと同じく、IP アドレスなどが伝わります。</p>
-<p>リンクの一覧を CSV でダウンロードしたとき、ファイルはお使いの端末に保存されるだけです。</p>
+<p>レポート(HTML、CSV)、リンクの一覧(CSV)、NG ワードの一覧をダウンロードしたとき、ファイルはお使いの端末に保存されるだけです。NG ワードの一覧をインポートするときは、利用者が選んだ端末の中のファイルを読み取るだけです。</p>
 <h2>5. 共有と販売</h2>
 <p>扱う情報を第三者に共有、販売、提供しません。</p>
 <h2>6. Chrome ウェブストアのポリシー</h2>
 <p>Proofer による情報の利用は、Chrome ウェブストアのユーザーデータに関するポリシー(限定的な使用の要件を含みます)に従います。</p>
 <h2>7. 情報を消す方法</h2>
 <ul>
-<li>原稿: サイドパネルの「照合」で「消去」を押します。</li>
+<li>原稿: 「照合」で「消去」を押します。</li>
+<li>語の一覧: 「設定」で「既定値に戻す」を押します。</li>
 <li>保存したものすべて: Chrome から Proofer を削除します。</li>
 <li>サイトへのアクセスの許可: chrome://extensions で Proofer の「詳細」を開き、「サイトへのアクセス」で取り消します。</li>
 </ul>
@@ -72,34 +75,37 @@ Provider: okonnot</p>
 <p>Proofer reads only the page in the tab where you click the toolbar button (or press the keyboard shortcut).</p>
 <ul>
 <li>The URL and title of the page</li>
-<li>The links, images (URL, alt attribute, size), headings, meta tags (such as OGP) and body text of the page</li>
+<li>The links, images (URL, alt attribute, size), headings, meta tags (such as OGP), body text, and the text of alt and title attributes of the page</li>
 <li>The manuscript text you enter for comparison</li>
+<li>The word lists you enter in the settings (placeholder words, spelling pairs, words to avoid)</li>
 </ul>
 <p>Proofer does not collect names, email addresses, passwords, payment information or location as such. If they are written in the page being checked or in the manuscript, they are read as part of the text.</p>
 <h2>2. How the information is used</h2>
-<p>The information is used only to show the results of the check (broken links, images without an alt attribute, skipped heading levels, missing or inconsistent meta tags, and differences from the manuscript) in the side panel.</p>
+<p>The information is used only to show the results of the check (broken links, images without an alt attribute, skipped heading levels, missing or inconsistent meta tags, leftover placeholder text, misspellings, words to avoid, inconsistent spellings, and differences from the manuscript) in the side panel, the floating window, or the separate window, and to build the report you download.</p>
 <h2>3. Storage</h2>
 <ul>
 <li>The manuscript text, the URL and time of the page when you copied the text from a page, and two comparison options are stored in your browser (chrome.storage.local). They remain until you click "消去" (Clear) or remove Proofer. They are not synced to other devices.</li>
-<li>The tab and the site (origin) where you clicked the button are remembered until the browser is closed (chrome.storage.session).</li>
-<li>The content read from the page and the results of the check are not stored.</li>
+<li>The settings (the word lists, whether the report includes the comparison text, the chosen display, and the position and size of the floating window and the separate window) are also stored in your browser (chrome.storage.local). They remain until you remove Proofer. They are not synced to other devices.</li>
+<li>The tab and the site (origin) where you clicked the button, the tabs where the floating window is shown, the separate window that is open, and the URL of the page last checked in that tab together with its issue counts (used to show how many issues were fixed when the page is checked again) are remembered until the browser is closed (chrome.storage.session).</li>
+<li>The content read from the page and the details of the results (anything other than the counts above) are not stored.</li>
 </ul>
 <h2>4. Transmission</h2>
 <p>Proofer does not send the information it handles to the provider or to any third party. The provider operates no server for Proofer. Proofer contains no analytics, advertising or tracking code.</p>
 <p>To perform the check, Proofer makes the following requests.</p>
 <ul>
 <li>Link check: Proofer sends an HTTP HEAD request (GET if HEAD is refused) to the URLs of the links on the page and reads only the status. No cookies or credentials are attached. The response body is not read. Links to other sites are checked only after you click "外部リンクを確認" (Check external links) and allow access to sites.</li>
-<li>Images: to show them in the side panel, Proofer loads the images on the page and the og:image from their URLs.</li>
+<li>Images: to show them with the results, Proofer loads the images on the page and the og:image from their URLs.</li>
 </ul>
 <p>The servers that receive these requests (the link targets and the image hosts) see your IP address and similar information, the same as when you open a page normally.</p>
-<p>When you download the list of links as a CSV file, the file is only saved to your device.</p>
+<p>When you download a report (HTML or CSV), the list of links (CSV) or the list of words to avoid, the file is only saved to your device. When you import a list of words to avoid, Proofer only reads the file you choose on your device.</p>
 <h2>5. Sharing and selling</h2>
 <p>The information is not shared with, sold to or provided to third parties.</p>
 <h2>6. Chrome Web Store policy</h2>
 <p>The use of information by Proofer adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
 <h2>7. How to delete the information</h2>
 <ul>
-<li>Manuscript: click "消去" (Clear) in the "照合" tab of the side panel.</li>
+<li>Manuscript: click "消去" (Clear) in the "照合" tab.</li>
+<li>Word lists: click "既定値に戻す" (Reset to default) in "設定" (Settings).</li>
 <li>Everything stored: remove Proofer from Chrome.</li>
 <li>Access to sites: open the details of Proofer at chrome://extensions and revoke it under "Site access".</li>
 </ul>
